@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>QR Scanner</title>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+  <h1>Scan Your Code</h1>
+  <div id="reader" style="width:300px;"></div>
+
+  <script>
+    function onScanSuccess(decodedText) {
+      // Stop scanning after first detection
+      html5QrCode.stop().then(() => {
+        window.location.href = decodedText; // Go directly to the URL in the QR code
+      });
+    }
+
+    function onScanError(errorMessage) {
+      // Ignore scan errors and keep scanning
+    }
+
+    const html5QrCode = new Html5Qrcode("reader");
+    html5QrCode.start(
+      { facingMode: "environment" }, // Use back camera if available
+      { fps: 10, qrbox: 250 },
+      onScanSuccess,
+      onScanError
+    );
+  </script>
+</body>
+</html>
